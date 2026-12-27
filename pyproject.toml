@@ -1,0 +1,38 @@
+[project]
+name = "nozzle-tools"
+version = "0.1.0"
+description = "Contour generation and performance sizing for aerospike and bell nozzles"
+readme = "README.txt"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Kaishin930" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.11.1",
+    "numpy>=2.5.2",
+    "rocketcea>=1.2.3",
+    "scipy>=1.18.0",
+]
+
+[dependency-groups]
+dev = ["ipykernel>=7.3.0"]  # for example.ipynb
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""  # packages sit at the repo root, not in src/
+module-name = [
+    "isentropic_relations",
+    "MOC_Bell",
+    "MOC_BellSpike",
+    "MOC_FL",
+    "MOC_IE",
+    "simplified_FL",
+    "spike",
+]
+source-exclude = [".DS_Store"]
+wheel-exclude = [".DS_Store"]
